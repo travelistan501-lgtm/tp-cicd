@@ -1,16 +1,4 @@
-name: CI/CD
-on:
-  push:
-    branches: [dev, main]
 
-jobs:
-  build:
-    runs-on: self-hosted
-    outputs:
-      tag: ${{ steps.vars.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: vars
 name: CI/CD
 on:
   push:
