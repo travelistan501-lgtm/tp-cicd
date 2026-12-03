@@ -14,7 +14,7 @@ jobs:
       - id: vars
         run: echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - run: |
-          docker build --build-arg APP_VERSION=${{ steps.vars.outputs.tag }} -t <IP_CI_REGISTRY>:5000/monapp:${{ steps.vars.outputs.tag }} .
+          docker build --build-arg APP_VERSION=${{ steps.vars.outputs.tag }} -t 172.28.126.10:5000/monapp:${{ steps.vars.outputs.tag }} .
           docker push 172.28.126.10:5000/monapp:${{ steps.vars.outputs.tag }}
 
   deploy-dev:
